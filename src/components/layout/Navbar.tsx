@@ -11,10 +11,29 @@ import {
   X, 
   ChevronDown, 
   ShieldCheck, 
-  ArrowRight
+  ArrowRight,
+  Anchor,
+  Users,
+  Wrench,
+  Compass,
+  Boxes,
+  FileCheck,
+  ShieldAlert,
+  ClipboardCheck
 } from "lucide-react";
 import { COMPANY } from "@/data/company";
 import { SERVICES } from "@/data/services";
+
+const SERVICE_ICONS: Record<string, React.ReactNode> = {
+  "crew-management": <Users className="h-4 w-4 text-[#1689D5]" />,
+  "technical-management": <Wrench className="h-4 w-4 text-[#1689D5]" />,
+  "cruise-vessel-placement": <Compass className="h-4 w-4 text-[#1689D5]" />,
+  "marine-spare-parts": <Boxes className="h-4 w-4 text-[#1689D5]" />,
+  "flag-documentation": <FileCheck className="h-4 w-4 text-[#1689D5]" />,
+  "offshore-crew-supply": <ShieldAlert className="h-4 w-4 text-[#1689D5]" />,
+  "merchant-navy-recruitment": <Anchor className="h-4 w-4 text-[#1689D5]" />,
+  "crew-documentation": <ClipboardCheck className="h-4 w-4 text-[#1689D5]" />,
+};
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -24,7 +43,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 15);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -37,21 +56,19 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Home", href: "/" },
+    { name: "About Us", href: "/about" },
     { name: "Services", href: "/services", hasDropdown: true },
     { name: "Industries", href: "/industries" },
     { name: "Careers", href: "/careers", badge: "Zero Fee" },
-    { name: "About Us", href: "/about" },
-    { name: "FAQ", href: "/faq" },
-    { name: "Testimonials", href: "/testimonials" },
     { name: "Gallery", href: "/gallery" },
-    { name: "Blog", href: "/blog" },
+    { name: "Insights", href: "/blog" },
     { name: "Contact", href: "/contact" },
   ];
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 transition-all duration-300">
-      {/* Top Operations Ribbon (Maritime Executive Navy Ribbon) */}
-      <div className="bg-[#0a2342] text-slate-200 py-1.5 px-4 text-xs border-b border-navy-800 hidden md:block">
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      {/* Top Operations Ribbon (Executive Deep Navy) */}
+      <div className="bg-[#063B75] text-slate-200 py-1.5 px-4 text-[11px] border-b border-[#075DA8]/50 hidden lg:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
@@ -59,25 +76,25 @@ export default function Navbar() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
               </span>
-              <span className="font-semibold text-emerald-400">24/7 Duty Desk Active</span>
+              <span className="font-semibold text-emerald-300 tracking-wide">24/7 Duty Desk Active</span>
             </div>
-            <a href={`tel:${COMPANY.phone}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Phone className="h-3.5 w-3.5 text-amber-400" />
+            <a href={`tel:${COMPANY.phone}`} className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors">
+              <Phone className="h-3 w-3 text-[#62B7EB]" />
               <span>{COMPANY.phoneDisplay}</span>
             </a>
-            <a href={`mailto:${COMPANY.emails.general}`} className="flex items-center gap-1.5 hover:text-white transition-colors">
-              <Mail className="h-3.5 w-3.5 text-sky-400" />
+            <a href={`mailto:${COMPANY.emails.general}`} className="flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors">
+              <Mail className="h-3 w-3 text-[#62B7EB]" />
               <span>{COMPANY.emails.general}</span>
             </a>
           </div>
 
           <div className="flex items-center gap-4 text-slate-300">
             <span className="inline-flex items-center gap-1.5 font-medium">
-              <ShieldCheck className="h-3.5 w-3.5 text-amber-400" />
-              <span>MLC 2006 Certified</span>
+              <ShieldCheck className="h-3.5 w-3.5 text-[#E8A83E]" />
+              <span>MLC 2006 Compliant</span>
             </span>
             <span className="text-slate-500">|</span>
-            <span className="text-emerald-400 font-semibold">₹0 Seafarer Placement Fee</span>
+            <span className="text-emerald-300 font-semibold">₹0 Seafarer Placement Fee</span>
             <span className="text-slate-500">|</span>
             <span className="text-slate-300">72h Shortlists</span>
           </div>
@@ -88,41 +105,45 @@ export default function Navbar() {
       <nav
         className={`transition-all duration-300 ${
           scrolled
-            ? "bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-md py-3"
-            : "bg-white/90 backdrop-blur-md border-b border-slate-200/60 py-4"
+            ? "bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-md py-2.5"
+            : "bg-white border-b border-slate-200/70 py-3.5"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           
-          {/* Logo & Brand Identity */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <div className="relative h-12 w-12 rounded-xl overflow-hidden bg-slate-50 border border-slate-200 p-0.5 shadow-sm group-hover:border-amber-500 transition-colors shrink-0">
+          {/* Logo & Brand Identity Lockup */}
+          <Link href="/" className="flex items-center gap-3 shrink-0 group">
+            <div className="relative h-11 w-11 rounded-xl overflow-hidden bg-white border border-slate-200 p-0.5 shadow-sm group-hover:border-[#1689D5] transition-all shrink-0">
               <Image
                 src="/logo.jpg"
                 alt="RAK Ship Management Pvt. Ltd."
-                width={48}
-                height={48}
+                width={44}
+                height={44}
                 className="h-full w-full object-contain"
                 priority
               />
             </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-heading text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-amber-600 transition-colors">
+            <div className="flex flex-col">
+              <div className="flex items-center gap-1.5 whitespace-nowrap">
+                <span className="font-heading text-lg font-extrabold tracking-tight text-[#063B75] group-hover:text-[#1689D5] transition-colors leading-none">
                   RAK SHIP
                 </span>
-                <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-[#0a2342] font-mono font-bold border border-slate-200 hidden sm:inline-block">
+                <span className="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-[#EAF5FC] text-[#075DA8] border border-[#DCE8F0]">
                   PVT LTD
                 </span>
               </div>
-              
+              <span className="text-[10px] tracking-wide text-slate-500 font-medium mt-0.5 whitespace-nowrap">
+                Management &amp; Crewing
+              </span>
             </div>
           </Link>
 
           {/* Desktop Nav Items */}
-          <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1.5">
             {navLinks.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive = link.href === "/" 
+                ? pathname === "/" 
+                : pathname.startsWith(link.href);
 
               if (link.hasDropdown) {
                 return (
@@ -134,46 +155,53 @@ export default function Navbar() {
                   >
                     <Link
                       href={link.href}
-                      className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                        pathname.startsWith("/services")
-                          ? "text-amber-600 bg-amber-50"
-                          : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+                      className={`inline-flex items-center gap-1 px-3 py-2 rounded-lg text-[13px] xl:text-sm font-medium transition-all whitespace-nowrap ${
+                        isActive
+                          ? "text-[#075DA8] bg-[#EAF5FC] font-semibold"
+                          : "text-[#142B40] hover:text-[#075DA8] hover:bg-slate-50"
                       }`}
                     >
                       <span>{link.name}</span>
                       <ChevronDown
-                        className={`h-4 w-4 transition-transform duration-200 ${
-                          servicesOpen ? "rotate-180 text-amber-600" : ""
+                        className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                          servicesOpen ? "rotate-180 text-[#075DA8]" : "text-slate-400"
                         }`}
                       />
                     </Link>
 
-                    {/* Services Dropdown */}
+                    {/* Services Dropdown Mega Menu */}
                     {servicesOpen && (
-                      <div className="absolute top-full left-0 w-80 pt-2 z-50">
-                        <div className="rounded-2xl bg-white border border-slate-200 shadow-2xl p-2.5">
+                      <div className="absolute top-full left-0 w-[420px] pt-2 z-50">
+                        <div className="rounded-2xl bg-white border border-slate-200 shadow-2xl p-3">
                           <div className="px-3 py-2 border-b border-slate-100 flex items-center justify-between">
-                            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                              Our Specializations
+                            <span className="text-[11px] font-bold text-[#063B75] uppercase tracking-wider">
+                              Maritime Services
                             </span>
                             <Link
                               href="/services"
-                              className="text-xs text-amber-600 font-semibold hover:underline flex items-center gap-1"
+                              className="text-xs text-[#1689D5] hover:text-[#075DA8] font-semibold flex items-center gap-1 transition-colors"
                             >
                               All Services <ArrowRight className="h-3 w-3" />
                             </Link>
                           </div>
-                          <div className="mt-1 space-y-0.5">
+                          <div className="mt-2 grid grid-cols-1 gap-1">
                             {SERVICES.map((s) => (
                               <Link
                                 key={s.slug}
                                 href={`/services/${s.slug}`}
-                                className="block px-3 py-2 rounded-xl text-xs hover:bg-slate-50 text-slate-700 hover:text-[#0a2342] transition-all group"
+                                className="flex items-start gap-2.5 px-3 py-2 rounded-xl text-xs hover:bg-[#EAF5FC] text-slate-700 hover:text-[#063B75] transition-all group"
                               >
-                                <div className="font-semibold group-hover:text-amber-600 transition-colors">
-                                  {s.title}
+                                <div className="mt-0.5 p-1 rounded-lg bg-slate-50 group-hover:bg-white border border-slate-100 shrink-0">
+                                  {SERVICE_ICONS[s.slug] || <Anchor className="h-4 w-4 text-[#1689D5]" />}
                                 </div>
-                                <div className="text-[11px] text-slate-500 line-clamp-1">{s.shortDesc}</div>
+                                <div className="min-w-0">
+                                  <div className="font-semibold text-slate-800 group-hover:text-[#075DA8] transition-colors truncate">
+                                    {s.title}
+                                  </div>
+                                  <div className="text-[11px] text-slate-500 line-clamp-1 font-normal">
+                                    {s.shortDesc}
+                                  </div>
+                                </div>
                               </Link>
                             ))}
                           </div>
@@ -188,15 +216,15 @@ export default function Navbar() {
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`relative px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] xl:text-sm transition-all whitespace-nowrap ${
                     isActive
-                      ? "text-amber-600 bg-amber-50 font-semibold"
-                      : "text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+                      ? "text-[#075DA8] bg-[#EAF5FC] font-semibold"
+                      : "text-[#142B40] hover:text-[#075DA8] hover:bg-slate-50 font-medium"
                   }`}
                 >
                   <span>{link.name}</span>
                   {link.badge && (
-                    <span className="ml-1.5 px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                    <span className="inline-flex items-center px-1.5 py-0.2 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
                       {link.badge}
                     </span>
                   )}
@@ -205,11 +233,11 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Action CTAs */}
-          <div className="hidden lg:flex items-center gap-3">
+          {/* Action CTA Button */}
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wide uppercase bg-amber-600 text-white shadow-md hover:bg-amber-700 hover:shadow-lg transition-all"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold tracking-wider uppercase bg-[#1689D5] hover:bg-[#075DA8] text-white shadow-sm hover:shadow-md transition-all whitespace-nowrap"
             >
               <span>Request Crew</span>
               <ArrowRight className="h-3.5 w-3.5" />
@@ -220,16 +248,16 @@ export default function Navbar() {
           <div className="flex lg:hidden items-center gap-2">
             <Link
               href="/contact"
-              className="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-600 text-white sm:hidden"
+              className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1689D5] text-white shadow-sm sm:hidden"
             >
               Request Crew
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100"
+              className="p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors"
               aria-label="Toggle Navigation Menu"
             >
-              {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+              {isOpen ? <X className="h-6 w-6 text-[#063B75]" /> : <Menu className="h-6 w-6 text-[#063B75]" />}
             </button>
           </div>
         </div>
@@ -240,25 +268,36 @@ export default function Navbar() {
             <div className="space-y-1">
               <Link
                 href="/"
-                className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-100"
+                className={`block px-3 py-2 rounded-lg text-base font-semibold ${
+                  pathname === "/" ? "text-[#075DA8] bg-[#EAF5FC]" : "text-slate-800 hover:bg-slate-50"
+                }`}
               >
                 Home
+              </Link>
+
+              <Link
+                href="/about"
+                className={`block px-3 py-2 rounded-lg text-base font-semibold ${
+                  pathname === "/about" ? "text-[#075DA8] bg-[#EAF5FC]" : "text-slate-800 hover:bg-slate-50"
+                }`}
+              >
+                About Us
               </Link>
 
               {/* Mobile Services Accordion */}
               <div>
                 <button
                   onClick={() => setServicesOpen(!servicesOpen)}
-                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-100"
+                  className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-50"
                 >
                   <span>Services</span>
-                  <ChevronDown className={`h-4 w-4 transition-transform ${servicesOpen ? "rotate-180 text-amber-600" : ""}`} />
+                  <ChevronDown className={`h-4 w-4 transition-transform text-[#075DA8] ${servicesOpen ? "rotate-180" : ""}`} />
                 </button>
                 {servicesOpen && (
-                  <div className="pl-4 pr-2 py-2 space-y-1 border-l-2 border-amber-500/40 my-1 ml-3">
+                  <div className="pl-4 pr-2 py-2 space-y-1 border-l-2 border-[#1689D5] my-1 ml-3">
                     <Link
                       href="/services"
-                      className="block px-3 py-1.5 text-xs font-bold text-amber-600"
+                      className="block px-3 py-1.5 text-xs font-bold text-[#1689D5]"
                     >
                       → View All Services Overview
                     </Link>
@@ -266,7 +305,7 @@ export default function Navbar() {
                       <Link
                         key={s.slug}
                         href={`/services/${s.slug}`}
-                        className="block px-3 py-1.5 text-xs text-slate-700 hover:text-slate-900 hover:bg-slate-50 rounded-md font-medium"
+                        className="block px-3 py-1.5 text-xs text-slate-700 hover:text-[#075DA8] hover:bg-slate-50 rounded-md font-medium"
                       >
                         {s.title}
                       </Link>
@@ -277,53 +316,66 @@ export default function Navbar() {
 
               <Link
                 href="/industries"
-                className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-100"
+                className={`block px-3 py-2 rounded-lg text-base font-semibold ${
+                  pathname === "/industries" ? "text-[#075DA8] bg-[#EAF5FC]" : "text-slate-800 hover:bg-slate-50"
+                }`}
               >
-                Industries
+                Industries We Serve
               </Link>
 
               <Link
                 href="/careers"
-                className="flex items-center justify-between px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-100"
+                className={`flex items-center justify-between px-3 py-2 rounded-lg text-base font-semibold ${
+                  pathname === "/careers" ? "text-[#075DA8] bg-[#EAF5FC]" : "text-slate-800 hover:bg-slate-50"
+                }`}
               >
                 <span>Careers at Sea</span>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
                   Zero Fee Pledge
                 </span>
               </Link>
-              <Link
-                href="/about"
-                className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-100"
-              >
-                About Us
-              </Link>
-              <Link
-                href="/faq"
-                className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-100"
-              >
-                FAQ Knowledgebase
-              </Link>
-              <Link
-                href="/testimonials"
-                className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-100"
-              >
-                Client Testimonials
-              </Link>
+
               <Link
                 href="/gallery"
-                className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-100"
+                className={`block px-3 py-2 rounded-lg text-base font-semibold ${
+                  pathname === "/gallery" ? "text-[#075DA8] bg-[#EAF5FC]" : "text-slate-800 hover:bg-slate-50"
+                }`}
               >
                 Fleet &amp; Crew Gallery
               </Link>
+
+              <Link
+                href="/testimonials"
+                className={`block px-3 py-2 rounded-lg text-base font-semibold ${
+                  pathname === "/testimonials" ? "text-[#075DA8] bg-[#EAF5FC]" : "text-slate-800 hover:bg-slate-50"
+                }`}
+              >
+                Client Testimonials
+              </Link>
+
               <Link
                 href="/blog"
-                className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-100"
+                className={`block px-3 py-2 rounded-lg text-base font-semibold ${
+                  pathname === "/blog" ? "text-[#075DA8] bg-[#EAF5FC]" : "text-slate-800 hover:bg-slate-50"
+                }`}
               >
-                Maritime Blog
+                Maritime Insights
               </Link>
+
+              <Link
+                href="/faq"
+                className={`block px-3 py-2 rounded-lg text-base font-semibold ${
+                  pathname === "/faq" ? "text-[#075DA8] bg-[#EAF5FC]" : "text-slate-800 hover:bg-slate-50"
+                }`}
+              >
+                FAQ Knowledgebase
+              </Link>
+
               <Link
                 href="/contact"
-                className="block px-3 py-2 rounded-lg text-base font-semibold text-slate-800 hover:bg-slate-100"
+                className={`block px-3 py-2 rounded-lg text-base font-semibold ${
+                  pathname === "/contact" ? "text-[#075DA8] bg-[#EAF5FC]" : "text-slate-800 hover:bg-slate-50"
+                }`}
               >
                 Contact &amp; Duty Desk
               </Link>
@@ -332,7 +384,7 @@ export default function Navbar() {
             <div className="pt-4 border-t border-slate-200 space-y-3">
               <Link
                 href="/contact"
-                className="block w-full py-3 text-center rounded-xl font-bold bg-amber-600 text-white shadow-md text-sm"
+                className="block w-full py-3 text-center rounded-xl font-bold bg-[#1689D5] hover:bg-[#075DA8] text-white shadow-md text-sm transition-colors"
               >
                 Submit Crew Requirement
               </Link>
@@ -340,7 +392,7 @@ export default function Navbar() {
                 href={COMPANY.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full py-2.5 text-center rounded-xl font-semibold border border-emerald-600 text-emerald-700 hover:bg-emerald-50 text-xs"
+                className="block w-full py-2.5 text-center rounded-xl font-semibold border border-emerald-600 text-emerald-700 hover:bg-emerald-50 text-xs transition-colors"
               >
                 24/7 WhatsApp Emergency Duty Line
               </a>

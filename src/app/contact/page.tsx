@@ -13,20 +13,25 @@ export default function ContactPage() {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Video Hero Banner */}
-      <section className="relative isolate overflow-hidden bg-[#061325] pt-36 pb-16 text-white">
+      <section className="relative isolate overflow-hidden bg-[#061325] pt-28 pb-12 sm:pt-36 sm:pb-16 text-white">
         <video
           autoPlay
           muted
           loop
           playsInline
           poster="/images/rak-port-cranes.jpg"
-          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35"
+          className="hidden md:block absolute inset-0 -z-10 h-full w-full object-cover opacity-35"
         >
           <source src="/videos/hero-cargo-ship.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#061325]/80 via-[#061325]/70 to-[#061325]/95" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="md:hidden mb-6 rounded-2xl overflow-hidden border border-white/15 aspect-video">
+            <video autoPlay muted loop playsInline poster="/images/rak-port-cranes.jpg" className="h-full w-full object-cover">
+              <source src="/videos/hero-cargo-ship.mp4" type="video/mp4" />
+            </video>
+          </div>
           <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-300 mb-4">
             Global Operations Desk
           </span>

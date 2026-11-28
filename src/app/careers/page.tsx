@@ -63,20 +63,25 @@ export default function CareersPage() {
   return (
     <div className="bg-slate-50 min-h-screen">
       {/* Video Hero Header */}
-      <section className="relative isolate overflow-hidden bg-[#061325] pt-36 pb-20 text-white">
+      <section className="relative isolate overflow-hidden bg-[#061325] pt-28 pb-14 sm:pt-36 sm:pb-20 text-white">
         <video
           autoPlay
           muted
           loop
           playsInline
           poster="/images/rak-bridge-radar.jpg"
-          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35"
+          className="hidden md:block absolute inset-0 -z-10 h-full w-full object-cover opacity-35"
         >
           <source src="/videos/fleet-port-ship.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#061325]/80 via-[#061325]/70 to-[#061325]/95" />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="md:hidden mb-6 rounded-2xl overflow-hidden border border-white/15 aspect-video">
+            <video autoPlay muted loop playsInline poster="/images/rak-bridge-radar.jpg" className="h-full w-full object-cover">
+              <source src="/videos/fleet-port-ship.mp4" type="video/mp4" />
+            </video>
+          </div>
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold uppercase tracking-wider mb-4">
             <ShieldCheck className="h-4 w-4" />
             <span>MLC 2006 · ₹0 Placement Fee</span>

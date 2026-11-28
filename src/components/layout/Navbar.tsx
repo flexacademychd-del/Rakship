@@ -109,11 +109,11 @@ export default function Navbar() {
             : "bg-white border-b border-slate-200/70 py-3.5"
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
           
           {/* Logo & Brand Identity Lockup */}
-          <Link href="/" className="flex items-center gap-3 shrink-0 group">
-            <div className="relative h-11 w-11 rounded-xl overflow-hidden bg-white border border-slate-200 p-0.5 shadow-sm group-hover:border-[#1689D5] transition-all shrink-0">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 shrink group">
+            <div className="relative h-9 w-9 sm:h-11 sm:w-11 rounded-xl overflow-hidden bg-white border border-slate-200 p-0.5 shadow-sm group-hover:border-[#1689D5] transition-all shrink-0">
               <Image
                 src="/logo.jpg"
                 alt="RAK Ship Management Pvt. Ltd."
@@ -123,16 +123,16 @@ export default function Navbar() {
                 priority
               />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col min-w-0">
               <div className="flex items-center gap-1.5 whitespace-nowrap">
-                <span className="font-heading text-lg font-extrabold tracking-tight text-[#063B75] group-hover:text-[#1689D5] transition-colors leading-none">
+                <span className="font-heading text-base sm:text-lg font-extrabold tracking-tight text-[#063B75] group-hover:text-[#1689D5] transition-colors leading-none">
                   RAK SHIP
                 </span>
-                <span className="text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-[#EAF5FC] text-[#075DA8] border border-[#DCE8F0]">
+                <span className="hidden sm:inline-block text-[9px] px-1.5 py-0.5 rounded font-mono font-bold bg-[#EAF5FC] text-[#075DA8] border border-[#DCE8F0]">
                   PVT LTD
                 </span>
               </div>
-              <span className="text-[10px] tracking-wide text-slate-500 font-medium mt-0.5 whitespace-nowrap">
+              <span className="text-[9px] sm:text-[10px] tracking-wide text-slate-500 font-medium mt-0.5 whitespace-nowrap truncate">
                 Management &amp; Crewing
               </span>
             </div>
@@ -245,16 +245,16 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Menu Trigger */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
             <Link
               href="/contact"
-              className="px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1689D5] text-white shadow-sm sm:hidden"
+              className="px-3 py-1.5 rounded-full text-[11px] font-bold bg-[#1689D5] text-white shadow-sm whitespace-nowrap sm:hidden"
             >
               Request Crew
             </Link>
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors"
+              className="p-2 rounded-xl text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition-colors shrink-0"
               aria-label="Toggle Navigation Menu"
             >
               {isOpen ? <X className="h-6 w-6 text-[#063B75]" /> : <Menu className="h-6 w-6 text-[#063B75]" />}

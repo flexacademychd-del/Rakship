@@ -5,7 +5,7 @@ import { COMPANY } from "@/data/company";
 export default function CareersTeaser() {
   return (
     <section className="relative isolate overflow-hidden bg-[#061325] py-20 sm:py-24">
-      <div className="absolute inset-0 -z-10 overflow-hidden">
+      <div className="hidden md:block absolute inset-0 -z-10 overflow-hidden">
         <video
           autoPlay
           muted
@@ -20,6 +20,18 @@ export default function CareersTeaser() {
       </div>
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+        <div className="md:hidden mb-6 rounded-2xl overflow-hidden border border-white/15 aspect-video bg-[#061325]">
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster="/images/rak-uns-sea-3.jpg"
+            className="h-full w-full object-cover"
+          >
+            <source src="/videos/fleet-port-ship.mp4" type="video/mp4" />
+          </video>
+        </div>
         <span className="inline-flex items-center gap-2 text-xs font-bold tracking-widest uppercase text-amber-400 mb-3">
           <span className="h-px w-7 bg-amber-400" />
           Ready to sail with excellence

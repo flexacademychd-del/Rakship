@@ -1,161 +1,167 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { 
-  ArrowRight, 
-  ShieldCheck, 
-  Clock, 
-  Compass, 
-  Anchor, 
-  CheckCircle, 
-  PhoneCall
-} from "lucide-react";
+import { ArrowRight, BadgeCheck, Phone } from "lucide-react";
 import { COMPANY } from "@/data/company";
 
+const HERO_SCENES = [
+  {
+    src: "/videos/hero-cargo-ship.mp4",
+    poster: "/images/rak-hero-ship.jpg",
+    label: "Container Fleet at Sea",
+  },
+  {
+    src: "/videos/crew-engineers-work.mp4",
+    poster: "/images/rak-diesel-engine.jpg",
+    label: "Marine Crew & Engineers",
+  },
+  {
+    src: "/videos/ship-dock-cranes.mp4",
+    poster: "/images/rak-port-cranes.jpg",
+    label: "Port & Cargo Operations",
+  },
+  {
+    src: "/videos/crew-welding-shipyard.mp4",
+    poster: "/images/rak-shipyard-drydock.jpg",
+    label: "Shipyard & Deck Crew",
+  },
+  {
+    src: "/videos/ship-terminal-arrival.mp4",
+    poster: "/images/rak-container-tokyo.jpg",
+    label: "Terminal Vessel Arrival",
+  },
+  {
+    src: "/videos/ship-ocean-liner.mp4",
+    poster: "/images/rak-cruise-harbour.jpg",
+    label: "Global Ocean Vessels",
+  },
+];
+
 export default function HeroSection() {
+  const [activeScene, setActiveScene] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveScene((prev) => (prev + 1) % HERO_SCENES.length);
+    }, 5500);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
-    <section className="relative min-h-[90vh] flex items-center pt-28 pb-16 overflow-hidden bg-gradient-to-b from-slate-100 via-sky-50/30 to-slate-50">
-      {/* Background Subtle Nautical Grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_80%_80%_at_50%_-10%,rgba(217,119,6,0.08),rgba(255,255,255,0))]" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#e2e8f050_1px,transparent_1px),linear-gradient(to_bottom,#e2e8f050_1px,transparent_1px)] bg-[size:40px_40px] pointer-events-none" />
+    <section className="relative isolate flex min-h-[90vh] items-center overflow-hidden bg-[#061325] pt-36 pb-16 sm:pt-44 sm:pb-24">
+      {/* Multi-Scene Ship & Crew Background Video Reel */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-[#061325]"
+      >
+        <img
+          src={HERO_SCENES[activeScene].poster}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover opacity-70 transition-opacity duration-700"
+        />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Column: Core Value Proposition */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            {/* Regulatory Certification Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm text-xs text-slate-700">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-ping" />
-              <span className="font-bold text-emerald-700">MLC 2006 &amp; ISO 9001:2015 Audited</span>
-              <span className="text-slate-300">|</span>
-              <span className="text-slate-600">STCW 2010 Manila Standard</span>
-            </div>
+        {HERO_SCENES.map((scene, idx) => (
+          <video
+            key={scene.src}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload={idx <= 1 ? "auto" : "metadata"}
+            poster={scene.poster}
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+              idx === activeScene ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            <source src={scene.src} type="video/mp4" />
+          </video>
+        ))}
 
-            {/* Main Headline */}
-            <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.14]">
-              Certified Crew &amp; Manning Agency for{" "}
-              <span className="gradient-text-gold">Global Shipping Fleets</span>
-            </h1>
+        <div className="absolute inset-0 z-10 bg-[#061325]/25" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-r from-[#061325]/85 via-[#061325]/45 to-transparent" />
+        <div className="absolute inset-0 z-10 bg-gradient-to-b from-[#061325]/35 via-transparent to-[#061325]/85" />
+      </div>
 
-            {/* Subhead with crisp clarity */}
-            <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-              RAK Ship Management supplies verified STCW-certified officers, engineers, and ratings to shipowners, fleet managers, and offshore operators worldwide. Verified shortlists delivered inside <strong className="text-slate-900 font-bold">72 hours</strong> with zero recruitment fees to seafarers.
-            </p>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-20 w-full">
+        <div className="max-w-3xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs sm:text-sm font-medium text-slate-100 backdrop-blur-md">
+            <BadgeCheck className="h-4 w-4 text-amber-400" />
+            <span>Certified Crewing &amp; Manning Agency</span>
+          </span>
 
-            {/* Dual Pathway Action CTAs */}
-            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-              <a
-                href="#request-crew"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-sm font-bold uppercase tracking-wider bg-amber-600 text-white shadow-lg shadow-amber-600/20 hover:bg-amber-700 hover:shadow-xl transition-all"
-              >
-                <span>Request Crew Shortlist</span>
-                <ArrowRight className="h-4 w-4" />
-              </a>
+          <h1 className="mt-6 font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08]">
+            Certified crew &amp; manning agency for{" "}
+            <span className="relative whitespace-nowrap text-amber-400">
+              global shipping
+            </span>{" "}
+            companies
+          </h1>
 
-              <Link
-                href="/careers"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-full text-sm font-semibold text-slate-800 bg-white hover:bg-slate-50 border border-slate-300 shadow-sm transition-all hover:border-amber-500"
-              >
-                <Anchor className="h-4 w-4 text-[#0a2342]" />
-                <span>Seafarer Career Portal</span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                  ₹0 Fee
-                </span>
-              </Link>
-            </div>
+          <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-200">
+            We supply STCW-certified and verified seafarers to shipowners, ship
+            managers and offshore operators worldwide — with every certificate
+            checked before anyone reaches your shortlist.
+          </p>
 
-            {/* Key Trust Checkmarks */}
-            <div className="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs text-slate-700 text-left font-medium">
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-amber-600 shrink-0" />
-                <span>100% Verified CoCs &amp; Sea-Time</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-amber-600 shrink-0" />
-                <span>72-Hour Rapid Shortlists</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <CheckCircle className="h-4 w-4 text-amber-600 shrink-0" />
-                <span>24/7 Global Duty Desk</span>
-              </div>
-            </div>
+          <div className="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <a
+              href="#request-crew"
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-500 px-8 py-4 text-sm sm:text-base font-bold text-[#061325] shadow-lg shadow-amber-500/25 hover:bg-amber-400 transition-all"
+            >
+              <span>Request Crew</span>
+              <ArrowRight className="h-4 w-4" />
+            </a>
+
+            <a
+              href={`tel:${COMPANY.phone}`}
+              className="inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-4 text-sm sm:text-base font-semibold text-white backdrop-blur-md hover:bg-white hover:text-[#061325] transition-all"
+            >
+              <Phone className="h-4 w-4 text-amber-400" />
+              <span>{COMPANY.phoneDisplay}</span>
+            </a>
+
+            <Link
+              href="/careers"
+              className="inline-flex items-center justify-center rounded-full border border-emerald-400/40 bg-emerald-500/15 px-6 py-4 text-sm font-semibold text-emerald-200 backdrop-blur-md hover:bg-emerald-500/25 transition-all"
+            >
+              Seafarer Portal (₹0 Fee)
+            </Link>
           </div>
-
-          {/* Right Column: Live Maritime Operations Radar Card */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-3xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xl overflow-hidden">
-              {/* Radar Grid Circles Background */}
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-80 h-80 border border-slate-100 rounded-full pointer-events-none" />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-56 h-56 border border-slate-100 rounded-full pointer-events-none" />
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 border border-slate-100 rounded-full pointer-events-none" />
-
-              {/* Status Header */}
-              <div className="flex items-center justify-between pb-6 border-b border-slate-100">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-slate-100 text-[#0a2342] border border-slate-200">
-                    <Compass className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
-                      Fleet Operations Desk
-                    </h3>
-                    <p className="text-[11px] text-slate-500 font-mono">Status: Ready for Deployment</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-mono font-bold">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  <span>ONLINE</span>
-                </div>
-              </div>
-
-              {/* Operations Metrics List */}
-              <div className="py-6 space-y-3 font-mono text-xs">
-                <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-slate-500">SHORTLIST VELOCITY</span>
-                  <span className="text-amber-700 font-bold">≤ 72 HOURS</span>
-                </div>
-                <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-slate-500">SEAFARER RETENTION</span>
-                  <span className="text-emerald-700 font-bold">96.4% RECURRENT</span>
-                </div>
-                <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-slate-500">FLAG REGISTRIES</span>
-                  <span className="text-slate-800 font-semibold">PAN • LIB • MHL • BHS</span>
-                </div>
-                <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <span className="text-slate-500">CREW RECRUITMENT FEE</span>
-                  <span className="text-emerald-700 font-bold">₹0 (MLC 2006 PLEDGE)</span>
-                </div>
-              </div>
-
-              {/* Quick Action in Card */}
-              <div className="pt-2">
-                <a
-                  href={`tel:${COMPANY.phone}`}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-semibold border border-slate-200 transition-colors"
-                >
-                  <PhoneCall className="h-3.5 w-3.5 text-amber-600" />
-                  <span>Call Operations Duty Desk: {COMPANY.phoneDisplay}</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
         </div>
 
-        {/* Global Fleet Metrics Strip */}
-        <div className="mt-16 pt-8 border-t border-slate-200 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-          {COMPANY.stats.map((s, idx) => (
-            <div key={idx} className="space-y-1">
-              <div className="font-heading text-2xl sm:text-3xl md:text-4xl font-extrabold text-amber-600">
-                {s.value}
+        {/* Bottom Stats + Live Video Scene Switcher */}
+        <div className="mt-14 pt-8 border-t border-white/15 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 flex-1">
+            {COMPANY.stats.slice(0, 4).map((s, idx) => (
+              <div key={idx}>
+                <div className="font-heading text-2xl sm:text-3xl font-extrabold text-amber-400">
+                  {s.value}
+                </div>
+                <div className="text-xs sm:text-sm font-medium text-slate-200 mt-0.5">
+                  {s.label}
+                </div>
               </div>
-              <div className="text-xs sm:text-sm font-bold text-slate-800">{s.label}</div>
-              <div className="text-[11px] text-slate-500 hidden sm:block">{s.desc}</div>
-            </div>
-          ))}
+            ))}
+          </div>
+
+          {/* Scene Selector Pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {HERO_SCENES.map((scene, idx) => (
+              <button
+                key={scene.src}
+                type="button"
+                onClick={() => setActiveScene(idx)}
+                className={`px-2.5 py-1 rounded-full text-[11px] font-medium transition-all backdrop-blur-md border ${
+                  idx === activeScene
+                    ? "bg-amber-500 text-[#061325] border-amber-400 font-bold"
+                    : "bg-white/10 text-slate-200 border-white/20 hover:bg-white/20"
+                }`}
+              >
+                0{idx + 1} · {scene.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     </section>

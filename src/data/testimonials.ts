@@ -3,6 +3,8 @@ export interface Testimonial {
   name: string;
   role: string;
   company: string;
+  location: string;
+  avatar: string;
   rating: number;
   content: string;
   vesselContext: string;
@@ -15,9 +17,11 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Capt. Rajesh Menon",
     role: "Fleet Operations Director",
     company: "Trans-Pacific Bulk Lines Pte Ltd",
+    location: "Singapore",
+    avatar: "/images/rak-bulker-ganga.jpg",
     rating: 5,
     content:
-      "We had an unexpected Chief Engineer sign-off in Fujairah and needed an immediate replacement before the vessel's next charter commitment. RAK Ship Management provided three verified candidates within 48 hours, and our joiner was onboard in under a week with Liberia CRA completed. That is the difference between off-hire and keeping your schedule.",
+      "We had an unexpected Chief Engineer sign-off in Fujairah and needed an immediate replacement. RAK Ship Management provided three verified candidates within 48 hours, and our joiner was onboard inside a week with Liberia CRA completed.",
     vesselContext: "64,000 DWT Ultramax Bulker",
     type: "shipowner",
   },
@@ -26,9 +30,11 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Elena Marković",
     role: "Crewing Superintendent",
     company: "Adriatic Tanker Management",
+    location: "Croatia",
+    avatar: "/images/rak-tanker-solomon.jpg",
     rating: 5,
     content:
-      "What sets RAK Ship Management apart is absolute transparency. If a specific specialist rank is genuinely scarce, they give us an honest mobilization date rather than promising impossible turnarounds. After three years and four chemical tankers under their crew management, we have recorded zero PSC crewing deficiencies.",
+      "What sets RAK Ship Management apart is transparency. After three years and four chemical tankers under their crew management, we have recorded zero PSC crewing deficiencies.",
     vesselContext: "Chemical / Product Tankers (IMO II)",
     type: "shipowner",
   },
@@ -37,9 +43,11 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Ahmed Al-Rashid",
     role: "Offshore Logistics Manager",
     company: "Gulf Marine & Subsea Services",
+    location: "Dubai, UAE",
+    avatar: "/images/rak-osv-saltfjord.jpg",
     rating: 5,
     content:
-      "Offshore mobilization windows in the Arabian Gulf are unforgiving. RAK Ship Management understood our client's rigorous vetting matrix (Aramco / IMCA), screened specifically against it, and mobilized DP2 operators within six days with valid BOSIET and OPITO certifications.",
+      "RAK Ship Management understood our client's IMCA vetting matrix, screened specifically against it, and mobilized DP2 operators within six days with valid BOSIET and OPITO certifications.",
     vesselContext: "DP2 Anchor Handling Tug Supply (AHTS)",
     type: "shipowner",
   },
@@ -48,9 +56,11 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Capt. Vikram Singh",
     role: "Master Mariner",
     company: "Container Fleet",
+    location: "India",
+    avatar: "/images/rak-bulker-ganga.jpg",
     rating: 5,
     content:
-      "I have sailed with four crewing agencies across my 19 years at sea. RAK Ship Management is the first agency where my family allotment arrived on the exact same date every single month without fail, and where the office team actually picked up the phone during a family emergency. I am on my fourth contract with them.",
+      "RAK Ship Management is the first agency where my family allotment arrived on the exact same date every month without fail, and where the office team picked up the phone during an emergency.",
     vesselContext: "5,000 TEU Container Carrier",
     type: "seafarer",
   },
@@ -59,9 +69,11 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Lars Pedersen",
     role: "Technical Superintendent",
     company: "Nordic Bulk Chartering",
+    location: "Norway",
+    avatar: "/images/rak-tanker-solomon.jpg",
     rating: 5,
     content:
-      "We transitioned technical oversight of two Handysize vessels to RAK Ship Management. The dry-docking they supervised in Zhoushan came in under the tendered estimate with an exhaustive photographic closing report that pleased our underwriters. Their monthly reporting has been clockwork.",
+      "The dry-docking they supervised in Zhoushan came in under the tendered estimate with a complete photographic closing report that pleased our underwriters.",
     vesselContext: "38,000 DWT Handysize Bulker",
     type: "shipowner",
   },
@@ -70,9 +82,11 @@ export const TESTIMONIALS: Testimonial[] = [
     name: "Sandeep Kumar",
     role: "Chief Engineer",
     company: "Gas Carrier Fleet",
+    location: "India",
+    avatar: "/images/rak-osv-saltfjord.jpg",
     rating: 5,
     content:
-      "When I applied for an LNG berth, they candidly assessed my DFDE experience and guided me on which advanced simulator course to complete first. Two contracts later, I secured the position I wanted. No other agency offers that level of professional guidance with zero placement fees.",
+      "They candidly assessed my DFDE experience and guided me on simulator courses first. Two contracts later, I secured the LNG position I wanted — with zero placement fees.",
     vesselContext: "174,000 cbm LNG Carrier",
     type: "seafarer",
   },

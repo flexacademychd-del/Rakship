@@ -152,6 +152,15 @@ export default function BlogPostDetailPage({ params }: Props) {
         <div className="flex flex-col lg:flex-row gap-10">
           {/* Article body */}
           <article className="flex-1 min-w-0">
+            {/* Cover Image */}
+            <div className="mb-8 rounded-2xl overflow-hidden aspect-[16/9] bg-[#061325] shadow-md">
+              <img
+                src={post.image}
+                alt={post.title}
+                className="h-full w-full object-cover"
+              />
+            </div>
+
             {/* Lead excerpt */}
             <div className="p-6 rounded-2xl bg-amber-50/80 border-l-4 border-l-[#E8A83E] border border-amber-200 mb-8 shadow-sm">
               <p className="text-sm sm:text-base text-slate-800 leading-relaxed italic font-normal">

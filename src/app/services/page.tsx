@@ -1,146 +1,107 @@
 import React from "react";
 import Link from "next/link";
 import { Metadata } from "next";
-import { 
-  Users, 
-  Wrench, 
-  Compass, 
-  Boxes, 
-  FileCheck, 
-  ShieldAlert, 
-  Anchor, 
-  ClipboardCheck, 
-  ArrowRight,
-  CheckCircle2,
-  Ship
-} from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { SERVICES } from "@/data/services";
-import { COMPANY } from "@/data/company";
-import OwnerInquiryForm from "@/components/home/OwnerInquiryForm";
 
 export const metadata: Metadata = {
   title: "Crewing, Manning & Ship Management Services",
   description:
-    "Comprehensive crewing and technical management services from RAK Ship Management. STCW certified officers, dry-docking, spares, flag documentation, and offshore manning.",
-};
-
-const ICON_MAP: Record<string, React.ReactNode> = {
-  Users: <Users className="h-7 w-7" />,
-  Wrench: <Wrench className="h-7 w-7" />,
-  Compass: <Compass className="h-7 w-7" />,
-  Boxes: <Boxes className="h-7 w-7" />,
-  FileCheck: <FileCheck className="h-7 w-7" />,
-  ShieldAlert: <ShieldAlert className="h-7 w-7" />,
-  Anchor: <Anchor className="h-7 w-7" />,
-  ClipboardCheck: <ClipboardCheck className="h-7 w-7" />,
+    "Comprehensive crewing and technical management services from RAK Ship Management.",
 };
 
 export default function ServicesPage() {
   return (
-    <div className="pt-28 pb-16 bg-slate-50">
-      {/* Page Header */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 border border-amber-300 text-amber-800 text-xs font-mono font-bold uppercase tracking-wider mb-4">
-          <span>Fleet Solutions Catalog</span>
+    <div className="bg-slate-50">
+      {/* Video Hero Banner */}
+      <section className="relative isolate overflow-hidden bg-[#061325] pt-36 pb-20 text-white">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/images/rak-terminal-bremerhaven.jpg"
+          className="absolute inset-0 -z-10 h-full w-full object-cover opacity-35"
+        >
+          <source src="/videos/fleet-port-ship.mp4" type="video/mp4" />
+        </video>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#061325]/80 via-[#061325]/70 to-[#061325]/95" />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-amber-300 mb-4">
+            Fleet Solutions Catalog
+          </span>
+          <h1 className="font-heading text-4xl sm:text-5xl font-extrabold tracking-tight">
+            Everything a Vessel Needs, <span className="text-amber-400">Crew to Spares</span>
+          </h1>
+          <p className="mt-4 text-base sm:text-lg text-slate-200 max-w-2xl mx-auto">
+            Eight specialized maritime service lines operating under MLC 2006, STCW 2010, and ISO 9001:2015.
+          </p>
         </div>
-        <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight">
-          Everything a Vessel Needs, From <br />
-          <span className="gradient-text-gold">Crew List to Spares Order</span>
-        </h1>
-        <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-3xl mx-auto font-normal leading-relaxed">
-          Operating under MLC 2006, STCW 2010 Manila Amendments, and ISO 9001:2015 quality frameworks to protect your vessels from detentions, downtime, and regulatory non-compliance.
-        </p>
       </section>
 
-      {/* Services List Detailed Cards */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
-        {SERVICES.map((s, idx) => (
-          <div
-            key={s.slug}
-            id={s.slug}
-            className="bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 hover:border-amber-400 transition-all shadow-md"
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              
-              {/* Left Column: Title & Overview */}
-              <div className="lg:col-span-7 space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 rounded-2xl bg-amber-50 text-amber-700 border border-amber-200">
-                    {ICON_MAP[s.icon] || <Anchor className="h-7 w-7" />}
-                  </div>
-                  <div>
-                    <span className="text-xs font-mono uppercase tracking-wider text-[#0a2342] font-bold">
-                      SERVICE 0{idx + 1} • {s.badge}
-                    </span>
-                    <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900">
-                      {s.title}
-                    </h2>
-                  </div>
-                </div>
-
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-                  {s.overview}
-                </p>
-
-                {/* Vessels supported */}
-                <div className="pt-2">
-                  <h4 className="text-xs font-mono uppercase tracking-wider text-slate-500 font-bold mb-2 flex items-center gap-1.5">
-                    <Ship className="h-3.5 w-3.5 text-amber-600" />
-                    <span>Applicable Vessel Categories</span>
-                  </h4>
-                  <div className="flex flex-wrap gap-2">
-                    {s.vessels.map((v, i) => (
-                      <span
-                        key={i}
-                        className="px-2.5 py-1 rounded-lg text-xs bg-slate-100 border border-slate-200 text-slate-700 font-medium"
-                      >
-                        {v}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+      {/* Visual Services Cards */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {SERVICES.map((s, idx) => (
+            <div
+              key={s.slug}
+              id={s.slug}
+              className="bg-white rounded-3xl overflow-hidden border border-slate-200 hover:border-amber-400 transition-all shadow-sm hover:shadow-xl flex flex-col"
+            >
+              <div className="relative h-56 w-full bg-[#061325]">
+                <img
+                  src={s.image}
+                  alt={s.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#061325]/80 via-transparent to-transparent" />
+                <span className="absolute top-4 left-4 rounded-full bg-white/95 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-[#063B75]">
+                  0{idx + 1} · {s.badge}
+                </span>
               </div>
 
-              {/* Right Column: Scope Deliverables */}
-              <div className="lg:col-span-5 p-6 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-amber-700 font-bold border-b border-slate-200 pb-2">
-                  Scope of Deliverables
-                </h4>
+              <div className="p-6 sm:p-7 flex-1 flex flex-col justify-between gap-5">
+                <div>
+                  <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-slate-900">
+                    {s.title}
+                  </h2>
+                  <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+                    {s.shortDesc}
+                  </p>
 
-                <ul className="space-y-2.5 text-xs text-slate-700">
-                  {s.deliverables.map((d, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
-                      <span className="leading-relaxed font-medium">{d}</span>
-                    </li>
-                  ))}
-                </ul>
+                  <ul className="mt-4 space-y-2 text-xs text-slate-700">
+                    {s.deliverables.slice(0, 3).map((d, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                <div className="pt-4 border-t border-slate-200 flex items-center justify-between">
+                <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
                   <Link
                     href={`/services/${s.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700 hover:text-slate-900 transition-colors"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#063B75] hover:text-amber-600 transition-colors"
                   >
-                    <span>Read in-depth specifications &amp; FAQs</span>
+                    <span>View details &amp; FAQs</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
 
-                  <a
-                    href="#request-crew"
-                    className="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-amber-600 text-white hover:bg-amber-700 transition-colors"
+                  <Link
+                    href="/contact"
+                    className="px-4 py-2 rounded-full text-xs font-bold bg-amber-500 text-[#061325] hover:bg-amber-400 transition-colors"
                   >
-                    Request
-                  </a>
+                    Request Quote
+                  </Link>
                 </div>
               </div>
-
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
-
-      {/* Inquiry Form */}
-      <OwnerInquiryForm />
     </div>
   );
 }

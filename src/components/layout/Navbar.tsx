@@ -171,15 +171,15 @@ export default function Navbar() {
 
                     {/* Services Dropdown Mega Menu */}
                     {servicesOpen && (
-                      <div className="absolute top-full left-0 w-[420px] pt-2 z-50">
+                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-[340px] max-w-[calc(100vw-2rem)] pt-2 z-50">
                         <div className="rounded-2xl bg-white border border-slate-200 shadow-2xl p-3">
-                          <div className="px-3 py-2 border-b border-slate-100 flex items-center justify-between">
-                            <span className="text-[11px] font-bold text-[#063B75] uppercase tracking-wider">
+                          <div className="px-3 py-2 border-b border-slate-100 flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-bold text-[#063B75] uppercase tracking-wider shrink-0">
                               Maritime Services
                             </span>
                             <Link
                               href="/services"
-                              className="text-xs text-[#1689D5] hover:text-[#075DA8] font-semibold flex items-center gap-1 transition-colors"
+                              className="text-xs text-[#1689D5] hover:text-[#075DA8] font-semibold flex items-center gap-1 transition-colors shrink-0 whitespace-nowrap"
                             >
                               All Services <ArrowRight className="h-3 w-3" />
                             </Link>

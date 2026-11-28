@@ -10,6 +10,7 @@ export interface ServiceItem {
   shortDesc: string;
   badge: string;
   icon: string;
+  image: string;
   overview: string;
   deliverables: string[];
   vessels: string[];
@@ -23,9 +24,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Crew Management Services",
     tagline: "End-to-End Fleet Manning & Maritime Personnel Administration",
     shortDesc:
-      "Full complement and partial crewing solutions for commercial vessels, tankers, and bulk carriers with verified STCW certification and high retention.",
+      "Sourcing, screening, deployment and welfare of officers, engineers and ratings — managed end to end.",
     badge: "Core Specialization",
     icon: "Users",
+    image: "/images/rak-wheelhouse.jpg",
     overview:
       "RAK Ship Management delivers full-breadth crew management solutions that protect vessel owners from detention, compliance lapses, and operational downtime. From initial vetting and certificate authentication to medical clearances (PEME), flag state endorsements, ticketing, and transparent family allotment payroll, we handle every stage of maritime personnel management.",
     deliverables: [
@@ -70,9 +72,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Technical Ship Management",
     tagline: "Class Compliance, Planned Maintenance & Dry-Dock Supervision",
     shortDesc:
-      "Comprehensive technical oversight ensuring vessel seaworthiness, class maintenance, ISM/ISPS safety code compliance, and cost-controlled dry-docking.",
+      "Planned maintenance, class compliance, budget control and dry-dock supervision by experienced superintendents.",
     badge: "Fleet Engineering",
     icon: "Wrench",
+    image: "/images/rak-shipyard-drydock.jpg",
     overview:
       "Our technical superintendents—all former Chief Engineers and Master Mariners—provide hands-on engineering governance. We maintain vessel integrity, minimize off-hire periods, optimize fuel efficiency, and ensure seamless passage through Port State Control (PSC), Flag State, and vetting inspections (SIRE 2.0 / CDI / RightShip).",
     deliverables: [
@@ -106,9 +109,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Cruise Vessel Placement",
     tagline: "Maritime Hospitality, F&B, Culinary & Marine Crew for Luxury Liners",
     shortDesc:
-      "Recruiting multilingual, service-oriented hotel and marine personnel for ocean cruise liners, luxury expedition yachts, and river vessels.",
+      "Screened marine, hotel, galley and guest-service professionals for cruise lines and passenger vessels.",
     badge: "Hospitality & Marine",
     icon: "Compass",
+    image: "/images/rak-cruise-harbour.jpg",
     overview:
       "Passenger vessels require personnel who combine strict maritime safety credentials with five-star guest hospitality. RAK Ship Management provides screened deck and engine officers alongside seasoned guest services, culinary, food & beverage, and housekeeping professionals trained to international cruise line standards.",
     deliverables: [
@@ -141,9 +145,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Marine Spare Parts Supply",
     tagline: "Genuine OEM & High-Grade Replacement Spares with Worldwide Port Delivery",
     shortDesc:
-      "Fast-response procurement and port delivery of main engine, auxiliary generator, pump, purifier, and navigational equipment spares.",
+      "OEM and approved marine spares sourced with traceable part numbers and delivered to your nominated port.",
     badge: "Global Logistics",
     icon: "Boxes",
+    image: "/images/rak-propeller-spares.jpg",
     overview:
       "Unplanned machinery failure at sea leads to crippling charter penalties and off-hire losses. RAK Ship Management supplies genuine OEM and certified replacement spare parts for marine engines, auxiliary machinery, purifiers, pumps, and deck equipment, dispatched directly to port agents at any global anchorage or berth.",
     deliverables: [
@@ -176,9 +181,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Flag State Documentation",
     tagline: "Endorsements, Seaman's Books, and CRA Processing for Global Maritime Flags",
     shortDesc:
-      "Rapid issuance of Flag State Endorsements (CoE), Seaman’s Discharge Books, and Civil Liability Certificates across major open registries.",
+      "Flag state endorsements, seaman books, visas and statutory documentation processed rapidly.",
     badge: "Regulatory Desk",
     icon: "FileCheck",
+    image: "/images/rak-tanker-rotterdam.jpg",
     overview:
       "Navigating the bureaucratic requirements of open registries can hold up crew sign-on and risk Port State Control detentions. RAK Ship Management operates dedicated liaisons with major maritime flag administrations, securing Certificates of Receipt of Application (CRA) within 24 hours and formal flag endorsements on accelerated timelines.",
     deliverables: [
@@ -211,9 +217,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Offshore Crew Supply",
     tagline: "Dynamic Positioning Operators, Rig Crew & Oil-Major Vetted Personnel",
     shortDesc:
-      "Specialized crewing for PSVs, AHTS, pipelay barges, DSVs, and drillships holding DP Unlimited, BOSIET, HUET, and IMCA logbooks.",
+      "DP operators, OSV marine crew, riggers and project personnel for offshore support and survey operations.",
     badge: "Offshore Energy",
     icon: "ShieldAlert",
+    image: "/images/rak-offshore-osv.jpg",
     overview:
       "The offshore energy sector demands zero-compromise safety cultures and personnel capable of clearing oil-major matrix vetting (IMCA, Shell, Chevron, Aramco, ONGC). RAK Ship Management maintains an elite roster of Dynamic Positioning (DP) operators, offshore engineers, crane operators, and rigging crew ready for rapid mobilization.",
     deliverables: [
@@ -252,9 +259,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Merchant Navy Recruitment",
     tagline: "Cadetship Programs to Master Mariner Placements on Global Trading Routes",
     shortDesc:
-      "Merit-based recruitment for deck and engine personnel. 100% free placement for seafarers with top tier shipping lines.",
+      "Merit-based placement for merchant navy professionals — from cadets to senior officers with zero fee.",
     badge: "Seafarer Careers",
     icon: "Anchor",
+    image: "/images/rak-bridge-radar.jpg",
     overview:
       "We connect certified Indian and international seafarers with reputable global shipowners who offer timely remuneration, safe working conditions, modern tonnage, and clear career progression. Operating strictly under MLC 2006 Regulation 1.4, seafarers never pay a single rupee for job placement.",
     deliverables: [
@@ -287,9 +295,10 @@ export const SERVICES: ServiceItem[] = [
     title: "Crew Documentation & Visas",
     tagline: "Seafarer Employment Agreements, Flag Sign-Ons & International Transit Visas",
     shortDesc:
-      "Complete paperwork administration: Seafarer Employment Agreements (SEA), INDoS verification, transit visas, and Port State formalities.",
+      "Certificate verification, medicals, contracts and joining formalities managed as one tracked workflow.",
     badge: "Compliance Management",
     icon: "ClipboardCheck",
+    image: "/images/rak-port-cranes.jpg",
     overview:
       "Administrative errors in maritime documentation cause immediate vessel delays and heavy fines during Port State Control inspections. RAK Ship Management ensures that every document in the crew file—from SEA contracts and INDoS profiles to transit visas and medicals—is 100% compliant and cross-checked.",
     deliverables: [

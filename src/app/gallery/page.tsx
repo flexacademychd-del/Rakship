@@ -51,6 +51,91 @@ export default function GalleryPage() {
         </div>
       </section>
 
+      {/* Fleet Operations Video Showcase */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-3xl overflow-hidden bg-[#061325] border border-slate-200 shadow-md">
+            <div className="relative aspect-video">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                poster="/images/rak-hero-ship.jpg"
+                className="h-full w-full object-cover"
+              >
+                <source src="/videos/hero-cargo-ship.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div className="p-4 bg-white">
+              <h3 className="font-heading text-sm font-bold text-slate-900">Ocean Passage &amp; Container Fleet Operations</h3>
+              <p className="text-xs text-slate-500 mt-0.5">Live commercial vessel navigation across international shipping routes.</p>
+            </div>
+          </div>
+
+          <div className="rounded-3xl overflow-hidden bg-[#061325] border border-slate-200 shadow-md">
+            <div className="relative aspect-video">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                poster="/images/rak-uns-sea-3.jpg"
+                className="h-full w-full object-cover"
+              >
+                <source src="/videos/fleet-port-ship.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div className="p-4 bg-white">
+              <h3 className="font-heading text-sm font-bold text-slate-900">Port Departure &amp; Crew Change Operations</h3>
+              <p className="text-xs text-slate-500 mt-0.5">Aerial view of cargo vessel departing commercial harbour terminal.</p>
+            </div>
+          </div>
+
+          <div className="rounded-3xl overflow-hidden bg-[#061325] border border-slate-200 shadow-md">
+            <div className="relative aspect-video">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                poster="/images/rak-diesel-engine.jpg"
+                className="h-full w-full object-cover"
+              >
+                <source src="/videos/crew-engineers-work.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div className="p-4 bg-white">
+              <h3 className="font-heading text-sm font-bold text-slate-900">Engineering &amp; Technical Crew Inspections</h3>
+              <p className="text-xs text-slate-500 mt-0.5">Marine engineers and electrical officers executing safety and equipment checks.</p>
+            </div>
+          </div>
+
+          <div className="rounded-3xl overflow-hidden bg-[#061325] border border-slate-200 shadow-md">
+            <div className="relative aspect-video">
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                controls
+                poster="/images/rak-port-cranes.jpg"
+                className="h-full w-full object-cover"
+              >
+                <source src="/videos/ship-dock-cranes.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <div className="p-4 bg-white">
+              <h3 className="font-heading text-sm font-bold text-slate-900">Terminal Crane &amp; Cargo Handling</h3>
+              <p className="text-xs text-slate-500 mt-0.5">Port loading and vessel turnaround coordination across global terminals.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Gallery Grid */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">

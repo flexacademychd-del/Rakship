@@ -152,6 +152,6 @@ export const FAQS: FAQItem[] = [
     category: "working",
     question: "Where is RAK Ship Management registered and located?",
     answer:
-      "RAK Ship Management Pvt. Ltd. is an Indian-registered maritime enterprise headquartered at City Court, Zirakpur / Mohali (Punjab, India), with operational liaisons in major global shipping corridors.",
+      "RAK Ship Management Pvt. Ltd. is an Indian-registered maritime enterprise headquartered at 3rd Floor, City Court, Unit Nos. 7 & 8 (Half), Zirakpur, Punjab 140603, India, with operational liaisons in major global shipping corridors.",
   },
 ];

@@ -58,7 +58,7 @@ export default function OwnerInquiryForm() {
             <ul className="flex flex-col gap-4">
               <li>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=City+Court,+Zirakpur,+Mohali,+Punjab+140603"
+                  href="https://www.google.com/maps/search/?api=1&query=City+Court,+Zirakpur,+Punjab+140603"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group flex items-start gap-4"
@@ -150,7 +150,7 @@ export default function OwnerInquiryForm() {
 
             <div className="overflow-hidden rounded-2xl border border-slate-200 shadow-sm h-52 bg-slate-100">
               <iframe
-                src="https://www.google.com/maps?q=City+Court,+Zirakpur,+Mohali,+Punjab+140603&output=embed"
+                src="https://www.google.com/maps?q=City+Court,+Zirakpur,+Punjab+140603&output=embed"
                 title="RAK Ship Management office location on Google Maps"
                 className="h-full w-full border-0"
                 loading="lazy"
